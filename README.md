@@ -8,7 +8,7 @@ The first release packages 163 historical annual peak streamflow observations fr
 
 - **Format** ZIP with annual observation and gauge-summary CSVs, a data dictionary, a sample, and coverage and reuse documentation.
 - **Price** $24 USD for a one-time digital download.
-- **Availability** Purchasing is currently closed. Delivery will be hosted by Polar when checkout opens.
+- **Availability** The ZIP is available through [Polar checkout](https://buy.polar.sh/polar_cl_UneGP1NldiRCXp4CGtJa1WU14vzuzFyLgrPUA1Pz7c6). Polar delivers the download after payment.
 
 ### Three sample observations
 
