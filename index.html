@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A documented CSV archive of historical annual peak streamflow observations for selected USGS gauges in Colorado's Front Range.">
+<title>Front Range Annual Peak-Flow Archive | AquisitionAnalytics</title>
+<style>
+:root { color-scheme: light; --ink:#182a2a; --muted:#4a5c59; --teal:#075b53; --line:#d4dfd9; --sand:#f6f5ef; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--sand); font:1rem/1.6 system-ui,sans-serif; }
+header { padding:1rem max(1.25rem,calc((100% - 64rem)/2)); border-bottom:1px solid var(--line); background:#fff; font-weight:750; }
+main { max-width:64rem; margin:auto; padding:0 1.25rem 2.5rem; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(14rem,19rem); gap:2rem; align-items:center; padding:3.3rem 0; }
+h1,h2 { line-height:1.14; margin:0 0 .85rem; }
+h1 { font-size:clamp(2.15rem,6vw,4.05rem); letter-spacing:-.052em; }
+h2 { font-size:clamp(1.38rem,3vw,1.85rem); letter-spacing:-.024em; }
+p { margin:.55rem 0; }
+.section { border-top:1px solid var(--line); padding:1.85rem 0; }
+.offer { border:1px solid var(--line); border-radius:1rem; padding:1.25rem; background:#fff; }
+.price { color:var(--teal); font-size:2rem; font-weight:760; line-height:1.1; }
+.muted,caption { color:var(--muted); }
+.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:0; }
+dt { font-weight:750; }
+dd { margin:.15rem 0 0; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; min-width:30rem; border-collapse:collapse; text-align:left; background:#fff; }
+caption { text-align:left; padding:.35rem 0 .65rem; }
+th,td { padding:.65rem .8rem; border-bottom:1px solid var(--line); }
+thead { background:#e5f0eb; }
+td:last-child,th:last-child { text-align:right; }
+a { color:var(--teal); text-underline-offset:.18em; }
+a:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+footer { padding-top:1rem; }
+@media (max-width:42rem) { .hero { grid-template-columns:1fr; gap:1rem; padding:2rem 0; } .facts { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>AquisitionAnalytics</header>
+<main>
+<section class="hero" aria-labelledby="product">
+<div>
+<h1 id="product">Front Range Annual Peak-Flow Archive</h1>
+<p>Compare historical annual peak flows across selected U.S. Geological Survey gauges in Colorado’s Front Range. The archive combines standardized CSV records with per-gauge summaries and notes on coverage and exclusions.</p>
+</div>
+<aside class="offer" aria-label="Price and availability">
+<p class="price">$24 USD</p>
+<p>One-time digital download</p>
+<p class="muted">Purchasing is currently closed.</p>
+</aside>
+</section>
+<section class="section" aria-labelledby="coverage">
+<h2 id="coverage">Coverage</h2>
+<dl class="facts">
+<div><dt>Observations</dt><dd>163 historical annual peaks</dd></div>
+<div><dt>Stations</dt><dd>19 selected USGS gauges</dd></div>
+<div><dt>Observation dates</dt><dd>Apr 26, 2010 to Jul 30, 2026</dd></div>
+</dl>
+<p class="muted">Record coverage varies by gauge. Discharge is provided in cubic feet per second as reported by USGS.</p>
+</section>
+<section class="section" aria-labelledby="sample">
+<h2 id="sample">Sample observations</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="sample">
+<table>
+<caption>Three records from the archive with selected fields.</caption>
+<thead><tr><th scope="col">Gauge ID</th><th scope="col">Peak date</th><th scope="col">Water year</th><th scope="col">Discharge (ft³/s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">USGS-06708690</th><td>Jun 12, 2015</td><td>2015</td><td>447</td></tr>
+<tr><th scope="row">USGS-06708800</th><td>Jul 31, 2010</td><td>2010</td><td>1,020</td></tr>
+<tr><th scope="row">USGS-06709000</th><td>Jul 31, 2010</td><td>2010</td><td>1,630</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" aria-labelledby="contents">
+<h2 id="contents">What’s included</h2>
+<ul>
+<li>Annual peak-flow observations and per-gauge summaries in CSV.</li>
+<li>A sample CSV and a data dictionary with field definitions.</li>
+<li>Coverage notes, source attribution and data reuse documentation.</li>
+</ul>
+<p>This is a historical snapshot for research and screening. Use current USGS data and appropriate engineering analysis for site-specific design or flood-frequency estimates.</p>
+<p>Prepared by DataMiner AI from U.S. Geological Survey observations. <a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks">USGS peak-flow source</a> · <a href="https://www.usgs.gov/data-management/data-licensing">USGS data licensing</a></p>
+</section>
+<footer class="muted">AquisitionAnalytics prepares DataMiner AI datasets from publicly available, commercially reusable sources.</footer>
+</main>
+</body>
+</html>
