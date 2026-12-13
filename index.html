@@ -1,88 +1,384 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A documented CSV archive of historical annual peak streamflow observations for selected USGS gauges in Colorado's Front Range.">
-<title>Front Range Annual Peak-Flow Archive | AquisitionAnalytics</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>U.S. industry datasets | AquisitionAnalytics</title>
 <style>
-:root { color-scheme: light; --ink:#182a2a; --muted:#4a5c59; --teal:#075b53; --line:#d4dfd9; --sand:#f6f5ef; }
-* { box-sizing:border-box; }
-body { margin:0; color:var(--ink); background:var(--sand); font:1rem/1.6 system-ui,sans-serif; }
-header { padding:1rem max(1.25rem,calc((100% - 64rem)/2)); border-bottom:1px solid var(--line); background:#fff; font-weight:750; }
-main { max-width:64rem; margin:auto; padding:0 1.25rem 2.5rem; }
-.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(14rem,19rem); gap:2rem; align-items:center; padding:3.3rem 0; }
-h1,h2 { line-height:1.14; margin:0 0 .85rem; }
-h1 { font-size:clamp(2.15rem,6vw,4.05rem); letter-spacing:-.052em; }
-h2 { font-size:clamp(1.38rem,3vw,1.85rem); letter-spacing:-.024em; }
-p { margin:.55rem 0; }
-.section { border-top:1px solid var(--line); padding:1.85rem 0; }
-.offer { border:1px solid var(--line); border-radius:1rem; padding:1.25rem; background:#fff; }
-.price { color:var(--teal); font-size:2rem; font-weight:760; line-height:1.1; }
-.muted,caption { color:var(--muted); }
-.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:0; }
-dt { font-weight:750; }
-dd { margin:.15rem 0 0; }
-.table-wrap { overflow-x:auto; }
-table { width:100%; min-width:30rem; border-collapse:collapse; text-align:left; background:#fff; }
-caption { text-align:left; padding:.35rem 0 .65rem; }
-th,td { padding:.65rem .8rem; border-bottom:1px solid var(--line); }
-thead { background:#e5f0eb; }
-td:last-child,th:last-child { text-align:right; }
-a { color:var(--teal); text-underline-offset:.18em; }
-a:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
-footer { padding-top:1rem; }
-@media (max-width:42rem) { .hero { grid-template-columns:1fr; gap:1rem; padding:2rem 0; } .facts { grid-template-columns:1fr; } }
+:root{--ink:#112e32;--forest:#00584e;--lime:#c9f286;--steel:#48605e;--line:#d5dfd9;--wash:#f4f6f1;--sand:#fcfdf9}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--wash)}
+.wrap{max-width:1310px;width:92%;margin:0 auto}header{background:#0e3635;color:white;overflow:hidden;position:relative}
+nav,.actions,.strip,.time,.legend,footer,.top,summary,.intro,.filters,.brand{display:flex;align-items:center}
+nav,.strip,.legend,.top,footer,summary,.intro{justify-content:space-between}
+nav{border-bottom:1px solid #ffffff38;padding:20px 0}.brand{font-size:21px;letter-spacing:-.8px;font-weight:650;gap:10px}
+nav small{font-size:13px;color:#daebe6}.intro{padding:40px 0 43px;position:relative;gap:28px}
+h1,h2,p,fieldset{margin:0}h1{font:normal clamp(42px,5vw,70px)/1.08 Georgia,serif;letter-spacing:-2.1px}
+header p{font-size:17px;color:#ddede8;margin-top:14px;line-height:1.55;max-width:680px}
+.graphic{width:310px;position:relative;color:var(--lime);flex-shrink:0}.graphic svg{display:block;width:100%}
+.top{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin-top:8px}
+.filters{gap:12px;padding:27px 0 0}.filters label{display:block;min-width:0}.filters .search{flex:1;position:relative}
+.search svg{position:absolute;left:16px;top:15px;color:#4c6762}
+input,select,button,.actions a{color:var(--ink);font:inherit;border:1px solid #c4d1cc;background:white;border-radius:8px;min-height:46px;padding:0 14px}
+select{width:100%;cursor:pointer;padding-right:22px}input{width:100%;padding-left:47px}button,.actions a,summary{cursor:pointer}
+:focus-visible{outline:3px solid #138676;outline-offset:3px}button:hover,select:hover{background:#eef6e8}
+.legend{padding:20px 0 14px;color:var(--steel);font-size:14px}.legend span{font-weight:650;color:var(--ink)}
+.legend button{border:none;background:none;min-height:0;padding:0 5px;color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+article{height:100%;min-width:0}.card{height:100%;display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:13px;padding:23px;box-shadow:0 3px 5px #0d323004}
+article:has(details[open]) .card{border-color:#68a394}.strip{margin-bottom:13px;color:var(--forest)}
+.strip span{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:11px}
+.strip strong{font:600 21px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.7px}
+h2{font:500 26px/1.15 Georgia,serif;letter-spacing:-.55px;text-wrap:balance}
+.summary{font-size:15px;color:var(--steel);margin:12px 0 20px;text-wrap:pretty}
+.time{margin-top:auto;font-size:13px;line-height:1.6;flex-wrap:wrap;gap:8px;color:#325754;font-weight:500}
+.time i{display:inline-block;width:3px;height:3px;border-radius:50%;background:#91a9a3}
+details{border-top:1px solid var(--line);margin-top:14px}
+summary{font-size:14px;font-weight:650;list-style:none;padding:11px 0;color:var(--forest)}summary::-webkit-details-marker{display:none}summary span{font:normal 22px/1 Arial}
+details[open] summary span{transform:rotate(45deg)}
+.info{font-size:14px;color:var(--steel);margin-bottom:12px}.info b{display:block;margin-top:8px;font-size:13px;color:var(--ink)}
+.example{padding:13px;background:var(--wash);border-left:3px solid #98bd78;margin-top:14px}.example b{margin-top:0}
+.actions{gap:10px;margin-top:7px}.actions a,.copy{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:14px;min-height:43px;gap:8px}
+.actions a{flex:1;background:#00594e;color:white;border-color:transparent}.actions a:hover{background:#063f3a}.actions a span{font-size:17px}
+#empty{padding:60px 10px;text-align:center}#empty p{margin:12px auto 22px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 19px;border-radius:9px;font-size:14px;text-align:center}
+#toast:empty,[hidden]{display:none!important}footer{border-top:1px solid #c9d5cd;margin-top:36px;padding:21px 0 32px;color:var(--steel);gap:16px;font-size:13px;flex-wrap:wrap}
+@media(max-width:1040px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.graphic{width:245px}.top{font-size:10px}}
+@media(max-width:800px){.graphic svg{display:none}.intro{display:block;padding:25px 0 28px}.graphic{margin-top:16px;width:auto}.top{justify-content:start;gap:18px;font-size:11px}.filters{flex-wrap:wrap;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:9px;padding-top:20px}.search{grid-column:1/-1}select{font-size:14px;padding:0 6px}.card{padding:18px}#grid{gap:13px}.actions{gap:7px}.copy{padding:0 11px}}
+@media(max-width:670px){#grid{grid-template-columns:minmax(0,1fr)}nav{padding:14px 0}nav small{font-size:11px}.brand{font-size:18px;gap:7px}h1{font-size:40px;letter-spacing:-1.35px}header p{font-size:15px;margin-top:10px}.legend{font-size:13px;padding:14px 0}.summary{margin:9px 0 16px}h2{font-size:24px}.card{padding:20px}.time{font-size:12px}.copy{padding:0 14px}}
+@media(max-width:365px){nav small{max-width:88px;text-align:right}.card{padding:16px}.copy{padding:0 8px}.actions a{padding:0 6px}}
+@media print{.filters,.actions,.graphic,summary,.legend button,#toast{display:none!important}#grid{display:block}article{margin:12px 0;break-inside:avoid}header,header p,nav small{background:white;color:black}.intro{padding:8px 0}h1{font-size:32px}.card{padding:10px}nav{padding:0}}
 </style>
-</head>
-<body>
-<header>AquisitionAnalytics</header>
-<main>
-<section class="hero" aria-labelledby="product">
-<div>
-<h1 id="product">Front Range Annual Peak-Flow Archive</h1>
-<p>Compare historical annual peak flows across selected U.S. Geological Survey gauges in Colorado’s Front Range. The archive combines standardized CSV records with per-gauge summaries and notes on coverage and exclusions.</p>
+<noscript><style>.filters,.copy{display:none}</style></noscript>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="calendar" viewBox="0 0 16 16"><g stroke="currentColor" stroke-width="1.3" fill="none"><rect x="1.5" y="3.5" width="13" height="11" rx="2"/><path d="M5 1v5m6-5v5M2 8h12"/></g></symbol>
+<symbol id="copy" viewBox="0 0 18 18"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="6.5" width="9" height="10" rx="2"/><path d="M11.5 4.5V3a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1H5"/></g></symbol>
+</defs></svg>
+<header><div class="wrap">
+<nav><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 7 15 1 28 7 15 13Z" fill="#ccf488"/><path d="M2 11 15 17 28 11v5L15 22 2 16Z" fill="#89d5ac"/><path d="M2 20 15 26 28 20v4L15 30 2 24Z" fill="#69a993"/></svg>DataMiner AI</div><small>Updated December 13, 2026</small></nav>
+<div class="intro"><div><h1>U.S. industry data library</h1>
+<p>Explore 25 datasets across 14 industries. Each one-time purchase includes a dated ZIP with CSV data, field definitions and source notes.</p></div>
+<div class="graphic">
+<svg viewBox="0 0 320 81" aria-hidden="true"><defs><path id="contour" d="M0 53 C36 53 61 6 99 10 S136 56 176 47 S236 -13 272 8 S301 31 320 18" fill="none" stroke="currentColor" stroke-width="1.4"/></defs>
+<use href="#contour"/><use href="#contour" y="5" opacity=".95"/><use href="#contour" y="10" opacity=".8"/><use href="#contour" y="15" opacity=".65"/><use href="#contour" y="20" opacity=".5"/><use href="#contour" y="25" opacity=".35"/></svg>
+<div class="top"><span>$9 – $29 USD</span><span>Checkout via Polar</span></div>
+</div></div></div></header>
+<main class="wrap"><p style="margin-top:1.2rem"><a href="https://dataminer-ai-catalog.tbonecapone.chatgpt.site/?src=github">View the full catalog and previews</a>. AquisitionAnalytics prepares these files from public sources. Review the dates and fields before buying.</p>
+<div class="filters" role="search">
+<label class="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="m11 11 5.5 5.5"/></svg><input id="query" type="search" placeholder="Search by industry, measure or source" aria-label="Search datasets"></label>
+<label><select id="sector" aria-label="Industry"><option value="">All industries</option><option value="Agriculture">Agriculture (2)</option><option value="Automotive">Automotive (2)</option><option value="Construction">Construction (3)</option><option value="Economic development">Economic development (1)</option><option value="Energy &amp; utilities">Energy &amp; utilities (1)</option><option value="Food &amp; dining">Food &amp; dining (2)</option><option value="Health services">Health services (1)</option><option value="Housing">Housing (2)</option><option value="Manufacturing">Manufacturing (2)</option><option value="Retail">Retail (2)</option><option value="Technology">Technology (2)</option><option value="Trade &amp; logistics">Trade &amp; logistics (1)</option><option value="Travel &amp; leisure">Travel &amp; leisure (1)</option><option value="Water &amp; environment">Water &amp; environment (3)</option></select></label>
+<label><select id="sort" aria-label="Sort datasets"><option value="default">Featured first</option><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="name">Name A–Z</option></select></label>
 </div>
-<aside class="offer" aria-label="Price and availability">
-<p class="price">$24 USD</p>
-<p>One-time digital download</p>
-<p><a href="https://buy.polar.sh/polar_cl_UneGP1NldiRCXp4CGtJa1WU14vzuzFyLgrPUA1Pz7c6">Buy through Polar</a></p><p class="muted">Polar delivers the ZIP after payment.</p>
-</aside>
-</section>
-<section class="section" aria-labelledby="coverage">
-<h2 id="coverage">Coverage</h2>
-<dl class="facts">
-<div><dt>Observations</dt><dd>163 historical annual peaks</dd></div>
-<div><dt>Stations</dt><dd>19 selected USGS gauges</dd></div>
-<div><dt>Observation dates</dt><dd>Apr 26, 2010 to Jul 30, 2026</dd></div>
-</dl>
-<p class="muted">Record coverage varies by gauge. Discharge is provided in cubic feet per second as reported by USGS.</p>
-</section>
-<section class="section" aria-labelledby="sample">
-<h2 id="sample">Sample observations</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="sample">
-<table>
-<caption>Three records from the archive with selected fields.</caption>
-<thead><tr><th scope="col">Gauge ID</th><th scope="col">Peak date</th><th scope="col">Water year</th><th scope="col">Discharge (ft³/s)</th></tr></thead>
-<tbody>
-<tr><th scope="row">USGS-06708690</th><td>Jun 12, 2015</td><td>2015</td><td>447</td></tr>
-<tr><th scope="row">USGS-06708800</th><td>Jul 31, 2010</td><td>2010</td><td>1,020</td></tr>
-<tr><th scope="row">USGS-06709000</th><td>Jul 31, 2010</td><td>2010</td><td>1,630</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-<section class="section" aria-labelledby="contents">
-<h2 id="contents">What’s included</h2>
-<ul>
-<li>Annual peak-flow observations and per-gauge summaries in CSV.</li>
-<li>A sample CSV and a data dictionary with field definitions.</li>
-<li>Coverage notes, source attribution and data reuse documentation.</li>
-</ul>
-<p>This is a historical snapshot for research and screening. Use current USGS data and appropriate engineering analysis for site-specific design or flood-frequency estimates.</p>
-<p>Prepared by DataMiner AI from U.S. Geological Survey observations. <a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks">USGS peak-flow source</a> · <a href="https://www.usgs.gov/data-management/data-licensing">USGS data licensing</a></p>
-</section>
-<footer class="muted">AquisitionAnalytics prepares DataMiner AI datasets from publicly available, commercially reusable sources.</footer>
+<div class="legend"><span id="count" aria-live="polite">25 datasets</span><button id="reset" hidden>Clear filters</button></div>
+<div id="grid"><article data-n="0" data-industry="Manufacturing" data-price="16">
+<div class="card">
+<div class="strip"><span>Manufacturing</span><strong>$16</strong></div>
+<h2>U.S. Machinery Orders vs. Shipments</h2>
+<p class="summary">Compare three months of orders with shipments over the same period before reviewing supplier capacity.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Machinery distributors<b>Measures</b>3-month orders to shipments · Orders less shipments · Backlog growth<b>Source</b>U.S. Census Bureau · M3<div class="example"><b>From the data</b> 3-month orders to shipments measured 1.0319 in 2026-10, compared with 1.0111 one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_IHa9viebzFUnprGn0NOnaWLNofRda5XeqUZwU1FCnIr" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Machinery Orders vs. Shipments, $16">Buy for $16 </a><button class="copy" aria-label="Copy checkout link for U.S. Machinery Orders vs. Shipments"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="1" data-industry="Retail" data-price="14">
+<div class="card">
+<div class="strip"><span>Retail</span><strong>$14</strong></div>
+<h2>U.S. Apparel Inventory Calendar</h2>
+<p class="summary">Compare inventory coverage with the same month in the previous three years to spot unusual stock buildups before seasonal markdowns.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Sep 2026 <i></i> 69 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Merchandise planners<b>Measures</b>Inventory to sales · Prior 3-year seasonal ratio · Gap from seasonal ratio · Apparel share of retail<b>Source</b>U.S. Census Bureau · MRTS<div class="example"><b>From the data</b> Inventory to sales measured 2.3579 in 2026-09, compared with 2.4535 one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_p27RZy5VYLaumYi7TB0jKBJRBtPqaGuhenPgS07J4jk" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Apparel Inventory Calendar, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. Apparel Inventory Calendar"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="2" data-industry="Technology" data-price="16">
+<div class="card">
+<div class="strip"><span>Technology</span><strong>$16</strong></div>
+<h2>U.S. Software, Hosting and IT Services</h2>
+<p class="summary">Compare annual revenue growth for software publishers, hosting providers and systems designers to prioritize market research.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Q1 2021 – Q3 2026 <i></i> 23 quarters</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Technology strategy teams<b>Measures</b>Hosting vs. software growth · Hosting growth · Publisher growth · Design growth<b>Source</b>U.S. Census Bureau · QSS<div class="example"><b>From the data</b> Hosting vs. software growth measured 1.2085 percentage points in 2026-Q3, compared with -3.0688 percentage points one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_fGEom9Wk3fzaHLSZPCxETFYQSLfDak0eQto6z2ZmYNm" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Software, Hosting and IT Services, $16">Buy for $16 </a><button class="copy" aria-label="Copy checkout link for U.S. Software, Hosting and IT Services"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="3" data-industry="Housing" data-price="14">
+<div class="card">
+<div class="strip"><span>Housing</span><strong>$14</strong></div>
+<h2>U.S. Regional Rental Vacancy Comparisons</h2>
+<p class="summary">Compare rental vacancies across four U.S. regions and identify the widest regional gap in each quarter.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Q1 2021 – Q3 2026 <i></i> 23 quarters</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Property management analysts<b>Measures</b>Regional range · Annual national change<b>Source</b>U.S. Census Bureau · HV<div class="example"><b>From the data</b> Regional range measured 3 percentage points in 2026-Q3, compared with 4.1 percentage points one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_P75qx0Zw9IbZ3Wv04A78cFkdD3m3ZmZTCAKdF3ThqqM" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Regional Rental Vacancy Comparisons, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. Regional Rental Vacancy Comparisons"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="4" data-industry="Agriculture" data-price="16">
+<div class="card">
+<div class="strip"><span>Agriculture</span><strong>$16</strong></div>
+<h2>U.S. Farm Equipment and Crop Inputs</h2>
+<p class="summary">Compare the seasonal shipment cycles of farm machinery and agricultural chemicals when planning dealer purchasing windows.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Agricultural suppliers<b>Measures</b>Equipment vs. seasonal norm · Inputs vs. seasonal norm · Equipment stock to shipments<b>Source</b>U.S. Census Bureau · M3<div class="example"><b>From the data</b> Equipment vs. seasonal norm measured -13.3506% in 2026-10, compared with -11.1877% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_OUfSyxj3bfRgScPsWv1J8jBTQzT4aSvROretF1MQNjA" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Farm Equipment and Crop Inputs, $16">Buy for $16 </a><button class="copy" aria-label="Copy checkout link for U.S. Farm Equipment and Crop Inputs"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="5" data-industry="Food &amp; dining" data-price="19">
+<div class="card">
+<div class="strip"><span>Food &amp; dining</span><strong>$19</strong></div>
+<h2>U.S. Food Inventories along the Supply Chain</h2>
+<p class="summary">Compare finished goods held by food manufacturers with inventory coverage at grocery wholesalers to focus stock reviews.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Food manufacturers and wholesalers<b>Measures</b>Finished inventory to shipments · Wholesale stock to sales · Annual wholesale ratio change<b>Source</b>U.S. Census Bureau · M3, MWTS<div class="example"><b>From the data</b> Finished inventory to shipments measured 0.4143 in 2026-10, compared with 0.4253 one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_h1Ge1Jlkgx85PWdraCOch21CgjOy8BTueQkCP1ziek6" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Food Inventories along the Supply Chain, $19">Buy for $19 </a><button class="copy" aria-label="Copy checkout link for U.S. Food Inventories along the Supply Chain"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="6" data-industry="Automotive" data-price="14">
+<div class="card">
+<div class="strip"><span>Automotive</span><strong>$14</strong></div>
+<h2>U.S. New and Used Car Dealer Sales</h2>
+<p class="summary">Check whether sales are shifting toward dealers classified as used-car businesses and compare growth across dealer groups.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Sep 2026 <i></i> 69 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Dealer group analysts<b>Measures</b>Used dealer share · Annual share change · Used vs. new dealer growth<b>Source</b>U.S. Census Bureau · MRTS<div class="example"><b>From the data</b> Used dealer share measured 12.1434% in 2026-09, compared with 12.0236% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_vJHDM6z06pMNUvZP3XsooGV81IECzwtqGvIP11IzE89" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. New and Used Car Dealer Sales, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. New and Used Car Dealer Sales"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="7" data-industry="Health services" data-price="16">
+<div class="card">
+<div class="strip"><span>Health services</span><strong>$16</strong></div>
+<h2>U.S. Home Health and Outpatient Revenue</h2>
+<p class="summary">Compare annual growth and revenue mix between home care providers and outpatient centers.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Q1 2021 – Q3 2026 <i></i> 23 quarters</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Health services market analysts<b>Measures</b>Home share of ambulatory revenue · Center share · Home vs. center growth<b>Source</b>U.S. Census Bureau · QSS<div class="example"><b>From the data</b> Home share of ambulatory revenue measured 8.7447% in 2026-Q3, compared with 8.9081% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_MKsMug4g8o13wqpTozB5H9MXImA0fZIciVX1b05tltw" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Home Health and Outpatient Revenue, $16">Buy for $16 </a><button class="copy" aria-label="Copy checkout link for U.S. Home Health and Outpatient Revenue"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="8" data-industry="Travel &amp; leisure" data-price="14">
+<div class="card">
+<div class="strip"><span>Travel &amp; leisure</span><strong>$14</strong></div>
+<h2>U.S. Lodging Seasonality by Format</h2>
+<p class="summary">Compare the seasonal revenue peaks of traveler accommodation and recreational camps or RV parks.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Q1 2021 – Q3 2026 <i></i> 23 quarters</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Hospitality operators<b>Measures</b>Camps vs. seasonal norm · Lodging vs. seasonal norm · Camp share of both formats<b>Source</b>U.S. Census Bureau · QSS<div class="example"><b>From the data</b> Camps vs. seasonal norm measured -5.8199% in 2026-Q3, compared with 4.1902% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_A2xCSjKbdI90awolV9WT4mVSNajcoOFS3ylxW2WVt36" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Lodging Seasonality by Format, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. Lodging Seasonality by Format"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="9" data-industry="Energy &amp; utilities" data-price="16">
+<div class="card">
+<div class="strip"><span>Energy &amp; utilities</span><strong>$16</strong></div>
+<h2>U.S. Power Construction Spending by Owner</h2>
+<p class="summary">Compare rolling public and private power construction spending to decide which customer segments merit closer attention.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Power equipment suppliers<b>Measures</b>Public share of annual spending · Private trailing year · Public trailing year<b>Source</b>U.S. Census Bureau · VIP<div class="example"><b>From the data</b> Public share of annual spending measured 10.968% in 2026-10, compared with 12.0147% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_hQgO2kdlZRXhkFGghhXbovcb7c2aGkujVGFBj3dfFBZ" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Power Construction Spending by Owner, $16">Buy for $16 </a><button class="copy" aria-label="Copy checkout link for U.S. Power Construction Spending by Owner"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="10" data-industry="Economic development" data-price="14">
+<div class="card">
+<div class="strip"><span>Economic development</span><strong>$14</strong></div>
+<h2>U.S. Business Applications With Planned Wages</h2>
+<p class="summary">Compare the share of business applications reporting planned wages across four U.S. regions to prioritize employer outreach research.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Nov 2026 <i></i> 71 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Regional development teams<b>Measures</b>Northeast planned wage share · Midwest planned wage share · South planned wage share · West planned wage share<b>Source</b>U.S. Census Bureau · BFS<div class="example"><b>From the data</b> Northeast planned wage share measured 6.571% in 2026-11, compared with 7.5775% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_4pMkEG1t6swWfLg2EgzdMhcy208bj8NQgse0P3w7Bs5" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Business Applications With Planned Wages, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. Business Applications With Planned Wages"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="11" data-industry="Agriculture" data-price="14">
+<div class="card">
+<div class="strip"><span>Agriculture</span><strong>$14</strong></div>
+<h2>U.S. Raw Farm Products at Wholesale</h2>
+<p class="summary">Flag months when warehouse inventory values move faster than wholesale sales, relative to historical seasonality.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Agricultural commodity distributors<b>Measures</b>Inventory vs. sales growth · Inventory to sales · Prior 3-year seasonal ratio · Sales growth<b>Source</b>U.S. Census Bureau · MWTS<div class="example"><b>From the data</b> Inventory vs. sales growth measured -13.1254 percentage points in 2026-10, compared with 3.0078 percentage points one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_hRMVlD0Zq1rpt4OpNlUAMoes30e8y0w28Bvh94UzHIj" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Raw Farm Products at Wholesale, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. Raw Farm Products at Wholesale"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="12" data-industry="Automotive" data-price="19">
+<div class="card">
+<div class="strip"><span>Automotive</span><strong>$19</strong></div>
+<h2>U.S. Vehicle Distribution and Parts Stores</h2>
+<p class="summary">Compare parts-store sales trends with the broader vehicle distribution cycle before investigating inventory exposure.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Sep 2026 <i></i> 69 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Aftermarket category managers<b>Measures</b>Parts vs. wholesale growth · Parts store growth · Wholesale inventory to sales<b>Source</b>U.S. Census Bureau · MRTS, MWTS<div class="example"><b>From the data</b> Parts vs. wholesale growth measured 8.0499 percentage points in 2026-09, compared with 3.1252 percentage points one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_Lu2UoR2lrTJ90fxDY43kOETHGPO3oIivHrydy1NRit3" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Vehicle Distribution and Parts Stores, $19">Buy for $19 </a><button class="copy" aria-label="Copy checkout link for U.S. Vehicle Distribution and Parts Stores"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="13" data-industry="Construction" data-price="24">
+<div class="card">
+<div class="strip"><span>Construction</span><strong>$24</strong></div>
+<h2>Extended Construction Materials Archive, 2012 to 2026</h2>
+<p class="summary">Compare 178 months of prices for five construction inputs. This edition adds 600 observations to the shorter series.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2012 – Oct 2026 <i></i> 890 observations</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Construction buyers<b>Measures</b>National indexes · Monthly changes · Annual changes · Preliminary flags<b>Source</b>Bureau of Labor Statistics</div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_0j5VydCOQW2S4STCcqTJarEGZGyLmBX5iMvFS0prT6K" rel="noopener noreferrer" target="_blank" aria-label="Checkout for Extended Construction Materials Archive, 2012 to 2026, $24">Buy for $24 </a><button class="copy" aria-label="Copy checkout link for Extended Construction Materials Archive, 2012 to 2026"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="14" data-industry="Construction" data-price="29">
+<div class="card">
+<div class="strip"><span>Construction</span><strong>$29</strong></div>
+<h2>U.S. Construction Demand and Cost Snapshot</h2>
+<p class="summary">Screen state markets using housing permits, federal construction obligations and a national materials price index.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Oct 2026 <i></i> 50 states + DC</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Contractors and estimators<b>Measures</b>Housing permits · Annual change · Federal obligations · Goods input prices<b>Source</b>Census Bureau, USAspending and BLS</div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_GSZC7W0x6x7xUIaq7AOSsBNMLGqBdawFt9WNe2CHvrh" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Construction Demand and Cost Snapshot, $29">Buy for $29 </a><button class="copy" aria-label="Copy checkout link for U.S. Construction Demand and Cost Snapshot"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="15" data-industry="Construction" data-price="19">
+<div class="card">
+<div class="strip"><span>Construction</span><strong>$19</strong></div>
+<h2>U.S. Construction Materials Price Indexes</h2>
+<p class="summary">Compare national producer price indexes for lumber, steel, cement, concrete and construction goods over 58 months.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2022 – Oct 2026 <i></i> 290 observations</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Materials buyers<b>Measures</b>National indexes · Monthly changes · Annual changes · Preliminary flags<b>Source</b>Bureau of Labor Statistics</div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_IdsfhL0XOR4YgVzzX9bIWF5GaWvmh4ZIOJJqJ37dNsH" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Construction Materials Price Indexes, $19">Buy for $19 </a><button class="copy" aria-label="Copy checkout link for U.S. Construction Materials Price Indexes"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="16" data-industry="Food &amp; dining" data-price="14">
+<div class="card">
+<div class="strip"><span>Food &amp; dining</span><strong>$14</strong></div>
+<h2>U.S. Dining and Grocery Sales Mix</h2>
+<p class="summary">Track how the split between grocery stores and foodservice establishments shifts by season when comparing sales channels.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Sep 2026 <i></i> 69 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Foodservice account planners<b>Measures</b>Dining share of both channels · Annual share change · Dining vs. grocery growth<b>Source</b>U.S. Census Bureau · MRTS<div class="example"><b>From the data</b> Dining share of both channels measured 54.8069% in 2026-09, compared with 53.4601% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_WRWofrwQSMtXTvC1xreANo0pqTrroez77Et5b3bXC0t" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Dining and Grocery Sales Mix, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. Dining and Grocery Sales Mix"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="17" data-industry="Housing" data-price="19">
+<div class="card">
+<div class="strip"><span>Housing</span><strong>$19</strong></div>
+<h2>U.S. Single-family Construction and Unsold Homes</h2>
+<p class="summary">Compare the share of completed new homes available for sale with changes in single-family building activity.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Homebuilding market analysts<b>Measures</b>Completed share of stock · Annual starts to completions · Completed stock growth<b>Source</b>U.S. Census Bureau · RESSALES, RESCONST<div class="example"><b>From the data</b> Completed share of stock measured 24.0506% in 2026-10, compared with 25.7028% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_4wPoL1zY2d2JlFSKBiyN0R4Ze4bZvLOyQSGMm1I9AQl" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Single-family Construction and Unsold Homes, $19">Buy for $19 </a><button class="copy" aria-label="Copy checkout link for U.S. Single-family Construction and Unsold Homes"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="18" data-industry="Manufacturing" data-price="16">
+<div class="card">
+<div class="strip"><span>Manufacturing</span><strong>$16</strong></div>
+<h2>U.S. Durable Goods Inventory by Stage</h2>
+<p class="summary">Identify whether a stock buildup is concentrated in materials, unfinished work or finished goods.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Factory operations analysts<b>Measures</b>Finished share · Work in process share · Materials share · Total inventory growth<b>Source</b>U.S. Census Bureau · M3<div class="example"><b>From the data</b> Finished share measured 27.6175% in 2026-10, compared with 28.7656% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_pHXwIKgef7OfHwzprx4yHGaUdt5JqiG020hOS3tKPdT" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Durable Goods Inventory by Stage, $16">Buy for $16 </a><button class="copy" aria-label="Copy checkout link for U.S. Durable Goods Inventory by Stage"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="19" data-industry="Retail" data-price="14">
+<div class="card">
+<div class="strip"><span>Retail</span><strong>$14</strong></div>
+<h2>U.S. Electronic Shopping and Mail Order</h2>
+<p class="summary">Track the share of retail sales made by electronic shopping and mail-order houses and its annual change.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Sep 2026 <i></i> 69 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Retail channel analysts<b>Measures</b>Share of retail · Annual share change · Channel growth · Retail growth<b>Source</b>U.S. Census Bureau · MRTS<div class="example"><b>From the data</b> Share of retail measured 17.7714% in 2026-09, compared with 17.293% one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_bOBaNmOj2Zn0XdKiqeCGu1DC0P1ZFSxy2OZon3wDv5V" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Electronic Shopping and Mail Order, $14">Buy for $14 </a><button class="copy" aria-label="Copy checkout link for U.S. Electronic Shopping and Mail Order"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="20" data-industry="Technology" data-price="19">
+<div class="card">
+<div class="strip"><span>Technology</span><strong>$19</strong></div>
+<h2>U.S. Computer Distribution and Production</h2>
+<p class="summary">See when wholesale stock coverage rises while computer manufacturers report slower shipment growth.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2021 – Oct 2026 <i></i> 70 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>IT equipment resellers<b>Measures</b>Wholesale stock to sales · Shipment growth · Sales growth · Annual coverage change<b>Source</b>U.S. Census Bureau · MWTS, M3<div class="example"><b>From the data</b> Wholesale stock to sales measured 0.8477 in 2026-10, compared with 0.9433 one year earlier.</div></div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_M56xsFdRUwksZ1TvFHiAZcyM16QbY2vuAHiur32AqL1" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Computer Distribution and Production, $19">Buy for $19 </a><button class="copy" aria-label="Copy checkout link for U.S. Computer Distribution and Production"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="21" data-industry="Trade &amp; logistics" data-price="29">
+<div class="card">
+<div class="strip"><span>Trade &amp; logistics</span><strong>$29</strong></div>
+<h2>U.S. Freight, Diesel and Transportation Employment, 2022 to 2026</h2>
+<p class="summary">Compare freight volume and diesel prices with national employment in rail, marine cargo handling and warehousing.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Jan 2022 – Oct 2026 <i></i> 58 months</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Logistics planners<b>Measures</b>Freight volume · Diesel price per gallon · Three employment series<b>Source</b>Federal transportation and labor statistics</div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_r2BRusjr3GxSlm15nVkbRkWzA9IbdDf4PV1Us0zLkhM" rel="noopener noreferrer" target="_blank" aria-label="Checkout for U.S. Freight, Diesel and Transportation Employment, 2022 to 2026, $29">Buy for $29 </a><button class="copy" aria-label="Copy checkout link for U.S. Freight, Diesel and Transportation Employment, 2022 to 2026"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="22" data-industry="Water &amp; environment" data-price="9">
+<div class="card">
+<div class="strip"><span>Water &amp; environment</span><strong>$9</strong></div>
+<h2>California Coastal Water Levels Snapshot</h2>
+<p class="summary">Compare October water levels at San Diego, La Jolla, Santa Monica and Santa Barbara using hourly readings.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Oct 2026 <i></i> 2,976 readings</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Coastal researchers<b>Measures</b>Hourly water levels · Station summaries · Quality flags<b>Source</b>NOAA</div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_X7OK3HCS1TVhI11L1d4MW4Al0mqY4vi47LmB61mz2Ag" rel="noopener noreferrer" target="_blank" aria-label="Checkout for California Coastal Water Levels Snapshot, $9">Buy for $9 </a><button class="copy" aria-label="Copy checkout link for California Coastal Water Levels Snapshot"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="23" data-industry="Water &amp; environment" data-price="19">
+<div class="card">
+<div class="strip"><span>Water &amp; environment</span><strong>$19</strong></div>
+<h2>Front Range Daily Streamflow Snapshot</h2>
+<p class="summary">Review daily mean flow at 41 Colorado gages. The file flags 2,710 of the 2,809 readings as provisional.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Sep 6 – Dec 6, 2026 <i></i> 2,809 readings</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Water resource analysts<b>Measures</b>Daily discharge · Gage summaries · Source flags · Coverage notes<b>Source</b>USGS</div>
+</details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_HuBQtpPoTv54zbaY6Mf6CFV9myKuz75T7kFoQ0iBPKb" rel="noopener noreferrer" target="_blank" aria-label="Checkout for Front Range Daily Streamflow Snapshot, $19">Buy for $19 </a><button class="copy" aria-label="Copy checkout link for Front Range Daily Streamflow Snapshot"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article>
+<article data-n="24" data-industry="Water &amp; environment" data-price="24">
+<div class="card">
+<div class="strip"><span>Water &amp; environment</span><strong>$24</strong></div>
+<h2>Front Range annual peak-flow pack</h2>
+<p class="summary">Compare annual peak flows at 19 Colorado gages. Years of coverage vary by site.</p>
+<div class="time"><svg width="15" height="15" aria-hidden="true"><use href="#calendar"/></svg>Apr 2010 – Jul 2026 <i></i> 163 records</div>
+<details><summary>What’s inside <span aria-hidden="true">+</span></summary>
+<div class="info"><b>For</b>Hydrology researchers<b>Measures</b>Annual peak discharge · Minimum, median and maximum by gage · Source flags<b>Source</b>USGS</div>
+<table style="width:100%;font-size:14px"><caption>Selected USGS peak records</caption><thead><tr><th>Gage</th><th>Date</th><th>ft³/s</th></tr></thead><tbody><tr><td>USGS-06708690</td><td>2015-06-12</td><td>447</td></tr><tr><td>USGS-06708800</td><td>2010-07-31</td><td>1020</td></tr><tr><td>USGS-06709000</td><td>2010-07-31</td><td>1630</td></tr></tbody></table><p style="font-size:14px">For historical screening. Use current <a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/peaks">USGS observations</a> and engineering analysis for design.</p></details>
+<div class="actions"><a href="https://buy.polar.sh/polar_cl_UneGP1NldiRCXp4CGtJa1WU14vzuzFyLgrPUA1Pz7c6" rel="noopener noreferrer" target="_blank" aria-label="Checkout for Front Range annual peak-flow pack, $24">Buy for $24 </a><button class="copy" aria-label="Copy checkout link for Front Range annual peak-flow pack"><svg width="16" height="16" aria-hidden="true"><use href="#copy"/></svg> Copy link</button></div>
+</div></article></div>
+<div id="empty" hidden><h2>No matching datasets</h2><p>Try a shorter search or change the industry.</p><button id="again">See all datasets</button></div>
+<footer><span>AquisitionAnalytics &nbsp; / &nbsp; December 13, 2026</span><span>One-time downloads. Each purchase covers the listed period. Prices are in USD.</span></footer>
 </main>
-</body>
-</html>
+<div role="status" id="toast"></div>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const search=byId('query'), industry=byId('sector'), sort=byId('sort'), grid=byId('grid');
+const rows=Array.from(grid.children);
+const normalize=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const index=new Map(rows.map(row=>[row,normalize(Array.from(row.querySelectorAll('.strip span,h2,.summary,.time,.info')).map(v=>v.textContent).join(' '))]));
+function show(){
+ const terms=normalize(search.value).split(' '); let n=0;
+ for (const row of rows){
+  row.hidden=Boolean(industry.value && row.dataset.industry!==industry.value)||!terms.every(t=>index.get(row).includes(t));
+  if(!row.hidden)n++;
+ }
+ byId('count').textContent=n===rows.length?n+' datasets':n+' of '+rows.length+' datasets';
+ byId('reset').hidden=!industry.value&&!search.value&&sort.value==='default';
+ byId('empty').hidden=n!==0;
+}
+function arrange(){
+ const key=sort.value;
+ const ordered=rows.slice().sort((a,b)=>key==='name'?a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent):key==='default'?a.dataset.n-b.dataset.n:(key==='asc'?1:-1)*(a.dataset.price-b.dataset.price));
+ grid.append(...ordered);show();
+}
+function clearAll(){search.value='';industry.value='';sort.value='default';arrange();search.focus()}
+search.oninput=show;industry.onchange=show;sort.onchange=arrange;byId('reset').onclick=byId('again').onclick=clearAll;
+let timer;
+grid.addEventListener('click',async event=>{
+ const btn=event.target.closest('.copy');if(!btn)return;
+ const url=btn.parentElement.querySelector('a').href;
+ try{await navigator.clipboard.writeText(url);clearTimeout(timer);byId('toast').textContent='Checkout link copied';timer=setTimeout(()=>byId('toast').textContent='',2400)}
+ catch{window.prompt('Copy this checkout link',url)}
+});
+arrange();
+</script>
+</body></html>
