@@ -1,5 +1,7 @@
 # AquisitionAnalytics
 
+<img src="https://dataminer-ai-catalog.tbonecapone.chatgpt.site/brand/woven-silver.webp" alt="AquisitionAnalytics" width="360">
+
 <a name="dataminer-ai--us-industry-and-water-data-in-csv-format"></a>
 <a name="dataminer-ai-data-library"></a>
 
