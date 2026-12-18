@@ -1,6 +1,9 @@
 # AquisitionAnalytics
 
-## DataMiner AI | U.S. industry and water data in CSV format
+<a name="dataminer-ai--us-industry-and-water-data-in-csv-format"></a>
+<a name="dataminer-ai-data-library"></a>
+
+## U.S. industry and water data in CSV format
 
 Compare 25 datasets across 14 U.S. industries. A dataset name opens a free preview with its coverage and limitations. Each one-time purchase includes a dated ZIP with CSV data, source notes and field definitions. Polar handles checkout and download delivery. Prices are in USD.
 
